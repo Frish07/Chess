@@ -8,7 +8,7 @@ import platform
 import shutil
 import subprocess
 import tempfile
-from urllib.request import urlretrieve
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 LOCK = json.loads((ROOT / "upstream.json").read_text(encoding="utf-8"))
@@ -20,6 +20,25 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def download_network(target):
+    name = LOCK["network"]
+    mirrors = (
+        f"https://raw.githubusercontent.com/official-stockfish/networks/master/{name}",
+        f"https://tests.stockfishchess.org/api/nn/{name}",
+    )
+    errors = []
+    for url in mirrors:
+        try:
+            with urlopen(url, timeout=60) as response, target.open("wb") as stream:
+                shutil.copyfileobj(response, stream)
+            if sha256(target) == LOCK["network_sha256"]:
+                return
+            errors.append(f"{url}: unexpected SHA-256")
+        except OSError as error:
+            errors.append(f"{url}: {error}")
+    raise RuntimeError("Could not retrieve pinned NNUE: " + "; ".join(errors))
 
 
 def build(mode, arch, jobs, compiler, cxx):
@@ -41,9 +60,7 @@ def build(mode, arch, jobs, compiler, cxx):
             subprocess.run(["git", "apply", "--index", str(patch)], cwd=checkout, check=True)
         if not network.exists():
             downloaded = Path(temp) / LOCK["network"]
-            urlretrieve(f"https://tests.stockfishchess.org/api/nn/{network.name}", downloaded)
-            if sha256(downloaded) != LOCK["network_sha256"]:
-                raise RuntimeError("Downloaded NNUE checksum mismatch")
+            download_network(downloaded)
             os.replace(downloaded, network)
         if sha256(network) != LOCK["network_sha256"]:
             raise RuntimeError(f"NNUE checksum mismatch: {network}")
