@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "engines": [
+      {
+        "name": "Stockfish 19",
+        "author": "the Stockfish developers (see AUTHORS file)"
+      },
+      {
+        "name": "FrishFish / Stockfish 19",
+        "author": "the Stockfish developers (see AUTHORS file)"
+      }
+    ],
+    "binary_sha256": [
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "660b49325e0e1727fd28091df8871b16e5dda77ff3d559c092ba3ce43b86276d"
+    ],
+    "openings_sha256": "8566cef53dedd1c4232c502adc2e6d72ee92df4c1f8fb32fb62f2aaa700855cc",
+    "seed": 190,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "chess_version": "1.11.2",
+    "budgets": [
+      4000,
+      8000
+    ],
+    "unit": "nodes",
+    "verify": false,
+    "mode": "Deep_Analysis",
+    "threads": 1,
+    "hash_mb": 16,
+    "max_plies": 450
+  },
+  "games": [
+    {
+      "pair": 1,
+      "candidate": "white",
+      "result": "1/2-1/2",
+      "nodes": [
+        276117,
+        552342
+      ]
+    },
+    {
+      "pair": 1,
+      "candidate": "black",
+      "result": "0-1",
+      "nodes": [
+        104546,
+        216199
+      ]
+    },
+    {
+      "pair": 2,
+      "candidate": "white",
+      "result": "1-0",
+      "nodes": [
+        265518,
+        544333
+      ]
+    },
+    {
+      "pair": 2,
+      "candidate": "black",
+      "result": "1/2-1/2",
+      "nodes": [
+        200055,
+        392269
+      ]
+    }
+  ],
+  "unfinished": 0,
+  "wdl": {
+    "wins": 2,
+    "draws": 2,
+    "losses": 0
+  },
+  "complete_pairs": 2,
+  "wdl_rates": {
+    "wins": 0.5,
+    "draws": 0.5,
+    "losses": 0.0
+  },
+  "score": 0.75,
+  "elo": 190.84850188786498,
+  "score_ci95_hoeffding": [
+    0,
+    1
+  ],
+  "elo_ci95": [
+    null,
+    null
+  ]
+}

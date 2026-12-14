@@ -1,0 +1,43 @@
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. c4 e5 2. Nc3 Nf6 3. g3 d5 4. cxd5 Nxd5 5. Bg2 Nb6 6. Nf3 Nc6 7. d3 Be7 8. Be3 O-O 9. O-O Be6 10. Qc1 Re8 11. Rd1 Nd5 12. h4 h6 13. d4 Nxe3 14. Qxe3 exd4 15. Nxd4 Nxd4 16. Rxd4 Qc8 17. Ra4 a5 18. Re4 Bf8 19. Bf3 Rb8 20. Rd1 c6 21. Na4 Bxa2 22. Rxe8 Qxe8 23. Qa7 Qe5 24. Rd3 Bb4 25. Re3 Qc7 26. Bxc6 Rc8 27. Bg2 b5 28. Re8+ Kh7 29. Qxc7 Rxc7 30. Nb6 Re7 31. Rxe7 Bxe7 32. Bc6 b4 33. Ba4 Be6 34. b3 Bd8 35. Nc4 f5 36. e3 Bxc4 37. bxc4 Kg6 38. Kf1 Kf6 39. c5 Ke5 40. Bb3 Be7 41. f4+ Ke4 42. c6 Bd8 43. Ke2 Bb6 44. h5 Bc7 45. Bc4 Bd8 46. Bb3 Bc7 47. Bc4 Bb8 48. Ba2 Bc7 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "INSUFFICIENT_MATERIAL"]
+
+1. c4 e5 2. Nc3 Nf6 3. g3 d5 4. cxd5 Nxd5 5. Bg2 Be6 6. Nf3 Nc6 7. O-O Nb6 8. d4 exd4 9. Nb5 d3 10. Bf4 Nd5 11. Be5 Nxe5 12. Nxe5 Bc5 13. Nxd3 Bb6 14. Nd4 Bxd4 15. Qa4+ c6 16. Qxd4 Qf6 17. Qc5 Qe7 18. e4 Nb6 19. b3 Qxc5 20. Nxc5 O-O-O 21. f4 Kc7 22. Nxe6+ fxe6 23. Rad1 Rxd1 24. Rxd1 e5 25. fxe5 Nd7 26. e6 Ne5 27. Kf2 Rd8 28. e7 Re8 29. Bf3 Rxe7 30. Be2 Rd7 31. Ke3 Rxd1 32. Bxd1 Kd7 33. Be2 Ke6 34. b4 b6 35. Kd4 Kd6 36. h4 c5+ 37. bxc5+ bxc5+ 38. Kc3 Nd7 39. Kc4 Ke5 40. Bd3 h6 41. Bc2 Nf6 42. Kxc5 Nxe4+ 43. Kc6 Nxg3 44. a4 Ne2 45. Kb7 g5 46. hxg5 hxg5 47. Bd3 Nf4 48. Bf1 a5 49. Kb6 Nd5+ 50. Kxa5 Nc3 51. Ba6 Nxa4 52. Kb4 Kf4 53. Bb7 g4 54. Bg2 Ke3 55. Bh1 Kf2 56. Kxa4 Ke2 57. Ka5 g3 58. Kb5 Kf2 59. Ba8 Ke3 60. Kb6 Kd2 61. Bg2 Ke1 62. Kc7 Kf2 63. Ba8 Ke2 64. Bb7 Kf1 65. Be4 Kg1 66. Bc6 Kf1 67. Bh1 Kf2 68. Kd6 Kf1 69. Ke5 Ke2 70. Kf4 Kd3 71. Kf3 Kd2 72. Bg2 Kd3 73. Bh3 Kc2 74. Kxg3 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 c5 5. cxd5 cxd4 6. Qa4+ Bd7 7. Qxd4 exd5 8. Nxd5 Qa5+ 9. Nc3 Nc6 10. Qd1 Ne4 11. Bd2 Nxd2 12. Qxd2 Rd8 13. e3 g6 14. Qc2 Nb4 15. Qe4+ Be7 16. Nd4 Kf8 17. Bc4 Qc7 18. Bb3 Qe5 19. Qxe5 Nd3+ 20. Ke2 Nxe5 21. Rac1 Nc6 22. Nf3 Kg7 23. Nd5 Bd6 24. Nc3 Be7 25. Rhd1 Bf6 26. Rd2 Bg4 27. Nd5 Na5 28. Nxf6 Nxb3 29. axb3 Kxf6 30. Rc7 Rxd2+ 31. Kxd2 Bxf3 32. gxf3 Rd8+ 33. Ke2 Rd5 34. Rxb7 Ra5 35. Kd3 Rh5 36. b4 Rxh2 37. b3 Rxf2 38. Rxa7 Rxf3 39. b5 Ke5 40. b6 Rf6 41. Ra6 Rd6+ 42. Kc4 Rd8 43. Kc5 Rc8+ 44. Kb5 Rb8 45. Kc6 g5 46. Kc7 Re8 47. b7 g4 48. b4 g3 49. Ra8 Re7+ 50. Kb6 Rxb7+ 51. Kxb7 h5 52. Rg8 h4 53. b5 f6 54. Kc6 Ke6 55. b6 Kf7 56. b7 Kxg8 57. b8=Q+ Kf7 58. Qb1 Kg7 59. Qh1 f5 60. Qf3 Kf6 61. Kd5 Kg7 62. Ke6 Kg8 63. Kf6 Kh7 64. Qxf5+ Kh8 65. Qg4 g2 66. Qg7# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 c5 5. cxd5 Nxd5 6. e4 Nxc3 7. bxc3 cxd4 8. cxd4 Bb4+ 9. Bd2 Bxd2+ 10. Qxd2 O-O 11. h4 b6 12. Rc1 Nd7 13. Bd3 Bb7 14. O-O Nf6 15. Qf4 Rc8 16. Rxc8 Qxc8 17. Rc1 Qb8 18. Ne5 Nd7 19. Qg5 Nxe5 20. Qxe5 Qxe5 21. dxe5 Rc8 22. Rxc8+ Bxc8 23. f4 h6 24. Kf2 Kf8 25. Ke3 Ke7 26. Be2 Bd7 27. Bd1 Bb5 28. Kd4 Kd8 29. Bh5 Ke7 30. Bd1 Kd8 31. g3 a6 32. Bb3 Be2 33. Ke3 Bg4 34. Bc4 b5 35. Bb3 Kd7 36. Kd4 Kc6 37. f5 Kb6 38. a3 Kc6 39. Bc2 Kb6 40. Bb3 Kc6 41. Bc2 Bh5 42. Bb3 1/2-1/2

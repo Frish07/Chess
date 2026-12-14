@@ -1,0 +1,26 @@
+Started game 1 of 8 (Deep_Analysis vs Classic)
+Finished game 1 (Deep_Analysis vs Classic): 1/2-1/2 {Draw by fifty moves rule}
+Started game 2 of 8 (Classic vs Deep_Analysis)
+Finished game 2 (Classic vs Deep_Analysis): 1-0 {White mates}
+Started game 3 of 8 (Deep_Analysis vs Classic)
+Finished game 3 (Deep_Analysis vs Classic): 0-1 {Black mates}
+Started game 4 of 8 (Classic vs Deep_Analysis)
+Finished game 4 (Classic vs Deep_Analysis): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 5 of 8 (Deep_Analysis vs Classic)
+Finished game 5 (Deep_Analysis vs Classic): 0-1 {Black mates}
+Started game 6 of 8 (Classic vs Deep_Analysis)
+Finished game 6 (Classic vs Deep_Analysis): 1-0 {White mates}
+Started game 7 of 8 (Deep_Analysis vs Classic)
+Finished game 7 (Deep_Analysis vs Classic): 0-1 {Black mates}
+Started game 8 of 8 (Classic vs Deep_Analysis)
+Finished game 8 (Classic vs Deep_Analysis): 1-0 {White mates}
+--------------------------------------------------
+Results of Deep_Analysis vs Classic (60+1, 1t, 16MB, openings.pgn):
+Elo: -338.04 +/- 423.53, nElo: -737.02 +/- 240.76
+LOS: 0.00 %, DrawRatio: 0.00 %, PairsRatio: 0.00
+Games: 8, Wins: 0, Losses: 6, Draws: 2, Points: 1.0 (12.50 %)
+Ptnml(0-2): [2, 2, 0, 0, 0], WL/DD Ratio: -nan
+LLR: -0.06 (-2.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Finished match
+Total Time: 00:01:13 (hours:minutes:seconds)

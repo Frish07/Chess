@@ -1,0 +1,547 @@
+{
+  "settings": {
+    "candidate": "660b49325e0e1727fd28091df8871b16e5dda77ff3d559c092ba3ce43b86276d",
+    "reference": "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+    "positions_sha256": "f2c35cd366e8194b238ab1faa82700846f43d211259e6c371503280a87fe93de",
+    "nodes": 50000,
+    "depths": [
+      8,
+      16
+    ],
+    "reference_nodes": 300000,
+    "verify": false,
+    "mode": "Experimental",
+    "threads": 1,
+    "hash_mb": 16
+  },
+  "metrics": {
+    "tactical": {
+      "positions": 3,
+      "blunders": 0,
+      "move_changes": 0,
+      "mate_score_changes": 0,
+      "cp_loss": {
+        "n": 2,
+        "mean": 0
+      },
+      "label_hit": {
+        "n": 3,
+        "mean": 1
+      },
+      "mate_hit": {
+        "n": 1,
+        "mean": 1
+      },
+      "reference_within_30cp": {
+        "n": 3,
+        "mean": 1
+      },
+      "cp_drift": {
+        "n": 2,
+        "mean": 103.5
+      }
+    },
+    "mate": {
+      "positions": 3,
+      "blunders": 0,
+      "move_changes": 3,
+      "mate_score_changes": 3,
+      "cp_loss": {
+        "n": 0,
+        "mean": null
+      },
+      "label_hit": {
+        "n": 0,
+        "mean": null
+      },
+      "mate_hit": {
+        "n": 3,
+        "mean": 1
+      },
+      "reference_within_30cp": {
+        "n": 3,
+        "mean": 1
+      },
+      "cp_drift": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "defence": {
+      "positions": 1,
+      "blunders": 0,
+      "move_changes": 0,
+      "mate_score_changes": 0,
+      "cp_loss": {
+        "n": 1,
+        "mean": 0
+      },
+      "label_hit": {
+        "n": 1,
+        "mean": 1
+      },
+      "mate_hit": {
+        "n": 0,
+        "mean": null
+      },
+      "reference_within_30cp": {
+        "n": 1,
+        "mean": 1
+      },
+      "cp_drift": {
+        "n": 1,
+        "mean": 71
+      }
+    },
+    "strategic": {
+      "positions": 2,
+      "blunders": 0,
+      "move_changes": 0,
+      "mate_score_changes": 0,
+      "cp_loss": {
+        "n": 2,
+        "mean": 9.5
+      },
+      "label_hit": {
+        "n": 0,
+        "mean": null
+      },
+      "mate_hit": {
+        "n": 0,
+        "mean": null
+      },
+      "reference_within_30cp": {
+        "n": 2,
+        "mean": 1
+      },
+      "cp_drift": {
+        "n": 2,
+        "mean": 17.5
+      }
+    },
+    "all": {
+      "positions": 9,
+      "blunders": 0,
+      "move_changes": 3,
+      "mate_score_changes": 3,
+      "cp_loss": {
+        "n": 5,
+        "mean": 3.8
+      },
+      "label_hit": {
+        "n": 4,
+        "mean": 1
+      },
+      "mate_hit": {
+        "n": 4,
+        "mean": 1
+      },
+      "reference_within_30cp": {
+        "n": 9,
+        "mean": 1
+      },
+      "cp_drift": {
+        "n": 5,
+        "mean": 62.6
+      }
+    }
+  },
+  "positions": [
+    {
+      "id": "legal-accepted",
+      "category": "tactical",
+      "shallow": {
+        "move": "c4f7",
+        "score_cp": null,
+        "mate": 2,
+        "depth": 8,
+        "nodes": 1994,
+        "seconds": 0.013
+      },
+      "deep": {
+        "move": "c4f7",
+        "score_cp": null,
+        "mate": 2,
+        "depth": 16,
+        "nodes": 2566,
+        "seconds": 0.013
+      },
+      "reference": {
+        "move": "c4f7",
+        "score_cp": null,
+        "mate": 2,
+        "depth": 245,
+        "nodes": 19289,
+        "seconds": 0.058
+      },
+      "reference_for_move": {
+        "move": "c4f7",
+        "score_cp": null,
+        "mate": 2,
+        "depth": 245,
+        "nodes": 19289,
+        "seconds": 0.058
+      },
+      "cp_loss": null,
+      "blunder": false,
+      "label_hit": true,
+      "mate_hit": true,
+      "reference_within_30cp": true,
+      "cp_drift": null,
+      "move_changed": false,
+      "mate_score_changed": false
+    },
+    {
+      "id": "lasker-promotion",
+      "category": "tactical",
+      "shallow": {
+        "move": "f2g1n",
+        "score_cp": 844,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3321,
+        "seconds": 0.065
+      },
+      "deep": {
+        "move": "f2g1n",
+        "score_cp": 652,
+        "mate": null,
+        "depth": 16,
+        "nodes": 35070,
+        "seconds": 0.294
+      },
+      "reference": {
+        "move": "f2g1n",
+        "score_cp": 687,
+        "mate": null,
+        "depth": 26,
+        "nodes": 300083,
+        "seconds": 2.68
+      },
+      "reference_for_move": {
+        "move": "f2g1n",
+        "score_cp": 687,
+        "mate": null,
+        "depth": 26,
+        "nodes": 300083,
+        "seconds": 2.68
+      },
+      "cp_loss": 0,
+      "blunder": false,
+      "label_hit": true,
+      "mate_hit": null,
+      "reference_within_30cp": true,
+      "cp_drift": 192,
+      "move_changed": false,
+      "mate_score_changed": false
+    },
+    {
+      "id": "noahs-ark",
+      "category": "tactical",
+      "shallow": {
+        "move": "c5c4",
+        "score_cp": 456,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3377,
+        "seconds": 0.011
+      },
+      "deep": {
+        "move": "c5c4",
+        "score_cp": 471,
+        "mate": null,
+        "depth": 16,
+        "nodes": 50015,
+        "seconds": 0.437
+      },
+      "reference": {
+        "move": "c5c4",
+        "score_cp": 444,
+        "mate": null,
+        "depth": 17,
+        "nodes": 300080,
+        "seconds": 2.831
+      },
+      "reference_for_move": {
+        "move": "c5c4",
+        "score_cp": 444,
+        "mate": null,
+        "depth": 17,
+        "nodes": 300080,
+        "seconds": 2.831
+      },
+      "cp_loss": 0,
+      "blunder": false,
+      "label_hit": true,
+      "mate_hit": null,
+      "reference_within_30cp": true,
+      "cp_drift": 15,
+      "move_changed": false,
+      "mate_score_changed": false
+    },
+    {
+      "id": "mate-in-3",
+      "category": "mate",
+      "shallow": {
+        "move": "f2e3",
+        "score_cp": 667,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3984,
+        "seconds": 0.02
+      },
+      "deep": {
+        "move": "a6a2",
+        "score_cp": null,
+        "mate": 3,
+        "depth": 16,
+        "nodes": 18336,
+        "seconds": 0.109
+      },
+      "reference": {
+        "move": "a6a2",
+        "score_cp": null,
+        "mate": 3,
+        "depth": 245,
+        "nodes": 187574,
+        "seconds": 0.375
+      },
+      "reference_for_move": {
+        "move": "a6a2",
+        "score_cp": null,
+        "mate": 3,
+        "depth": 245,
+        "nodes": 187574,
+        "seconds": 0.375
+      },
+      "cp_loss": null,
+      "blunder": false,
+      "label_hit": null,
+      "mate_hit": true,
+      "reference_within_30cp": true,
+      "cp_drift": null,
+      "move_changed": true,
+      "mate_score_changed": true
+    },
+    {
+      "id": "mate-in-4",
+      "category": "mate",
+      "shallow": {
+        "move": "e1d2",
+        "score_cp": 640,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3742,
+        "seconds": 0.046
+      },
+      "deep": {
+        "move": "a5b4",
+        "score_cp": null,
+        "mate": 4,
+        "depth": 16,
+        "nodes": 34193,
+        "seconds": 0.119
+      },
+      "reference": {
+        "move": "a5b4",
+        "score_cp": null,
+        "mate": 4,
+        "depth": 77,
+        "nodes": 300065,
+        "seconds": 0.682
+      },
+      "reference_for_move": {
+        "move": "a5b4",
+        "score_cp": null,
+        "mate": 4,
+        "depth": 77,
+        "nodes": 300065,
+        "seconds": 0.682
+      },
+      "cp_loss": null,
+      "blunder": false,
+      "label_hit": null,
+      "mate_hit": true,
+      "reference_within_30cp": true,
+      "cp_drift": null,
+      "move_changed": true,
+      "mate_score_changed": true
+    },
+    {
+      "id": "mate-in-5",
+      "category": "mate",
+      "shallow": {
+        "move": "f5c2",
+        "score_cp": 662,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3254,
+        "seconds": 0.011
+      },
+      "deep": {
+        "move": "f5b5",
+        "score_cp": null,
+        "mate": 5,
+        "depth": 16,
+        "nodes": 37562,
+        "seconds": 0.289
+      },
+      "reference": {
+        "move": "f5b5",
+        "score_cp": null,
+        "mate": 5,
+        "depth": 46,
+        "nodes": 300292,
+        "seconds": 1.047
+      },
+      "reference_for_move": {
+        "move": "f5b5",
+        "score_cp": null,
+        "mate": 5,
+        "depth": 46,
+        "nodes": 300292,
+        "seconds": 1.047
+      },
+      "cp_loss": null,
+      "blunder": false,
+      "label_hit": null,
+      "mate_hit": true,
+      "reference_within_30cp": true,
+      "cp_drift": null,
+      "move_changed": true,
+      "mate_score_changed": true
+    },
+    {
+      "id": "legal-defence",
+      "category": "defence",
+      "shallow": {
+        "move": "c6e5",
+        "score_cp": -172,
+        "mate": null,
+        "depth": 8,
+        "nodes": 3474,
+        "seconds": 0.007
+      },
+      "deep": {
+        "move": "c6e5",
+        "score_cp": -243,
+        "mate": null,
+        "depth": 15,
+        "nodes": 50038,
+        "seconds": 0.77
+      },
+      "reference": {
+        "move": "c6e5",
+        "score_cp": -247,
+        "mate": null,
+        "depth": 19,
+        "nodes": 300262,
+        "seconds": 5.574
+      },
+      "reference_for_move": {
+        "move": "c6e5",
+        "score_cp": -247,
+        "mate": null,
+        "depth": 19,
+        "nodes": 300262,
+        "seconds": 5.574
+      },
+      "cp_loss": 0,
+      "blunder": false,
+      "label_hit": true,
+      "mate_hit": null,
+      "reference_within_30cp": true,
+      "cp_drift": 71,
+      "move_changed": false,
+      "mate_score_changed": false
+    },
+    {
+      "id": "isolated-pawn",
+      "category": "strategic",
+      "shallow": {
+        "move": "d1c2",
+        "score_cp": 70,
+        "mate": null,
+        "depth": 8,
+        "nodes": 5849,
+        "seconds": 0.011
+      },
+      "deep": {
+        "move": "d1c2",
+        "score_cp": 39,
+        "mate": null,
+        "depth": 11,
+        "nodes": 50009,
+        "seconds": 1.115
+      },
+      "reference": {
+        "move": "d1c2",
+        "score_cp": 39,
+        "mate": null,
+        "depth": 17,
+        "nodes": 300072,
+        "seconds": 6.345
+      },
+      "reference_for_move": {
+        "move": "d1c2",
+        "score_cp": 39,
+        "mate": null,
+        "depth": 17,
+        "nodes": 300072,
+        "seconds": 6.345
+      },
+      "cp_loss": 0,
+      "blunder": false,
+      "label_hit": null,
+      "mate_hit": null,
+      "reference_within_30cp": true,
+      "cp_drift": 31,
+      "move_changed": false,
+      "mate_score_changed": false
+    },
+    {
+      "id": "carlsbad",
+      "category": "strategic",
+      "shallow": {
+        "move": "h2h3",
+        "score_cp": 34,
+        "mate": null,
+        "depth": 8,
+        "nodes": 9404,
+        "seconds": 0.097
+      },
+      "deep": {
+        "move": "h2h3",
+        "score_cp": 38,
+        "mate": null,
+        "depth": 14,
+        "nodes": 50013,
+        "seconds": 0.949
+      },
+      "reference": {
+        "move": "e1g1",
+        "score_cp": 35,
+        "mate": null,
+        "depth": 19,
+        "nodes": 300135,
+        "seconds": 5.09
+      },
+      "reference_for_move": {
+        "move": "h2h3",
+        "score_cp": 16,
+        "mate": null,
+        "depth": 18,
+        "nodes": 300078,
+        "seconds": 5.236
+      },
+      "cp_loss": 19,
+      "blunder": false,
+      "label_hit": null,
+      "mate_hit": null,
+      "reference_within_30cp": true,
+      "cp_drift": 4,
+      "move_changed": false,
+      "mate_score_changed": false
+    }
+  ]
+}

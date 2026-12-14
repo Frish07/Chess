@@ -1,0 +1,26 @@
+Started game 1 of 8 (Ultimate vs Classic)
+Finished game 1 (Ultimate vs Classic): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 2 of 8 (Classic vs Ultimate)
+Finished game 2 (Classic vs Ultimate): 1-0 {White mates}
+Started game 3 of 8 (Ultimate vs Classic)
+Finished game 3 (Ultimate vs Classic): 1/2-1/2 {Draw by insufficient mating material}
+Started game 4 of 8 (Classic vs Ultimate)
+Finished game 4 (Classic vs Ultimate): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 5 of 8 (Ultimate vs Classic)
+Finished game 5 (Ultimate vs Classic): 1-0 {White mates}
+Started game 6 of 8 (Classic vs Ultimate)
+Finished game 6 (Classic vs Ultimate): 0-1 {Black mates}
+Started game 7 of 8 (Ultimate vs Classic)
+Finished game 7 (Ultimate vs Classic): 1/2-1/2 {Draw by insufficient mating material}
+Started game 8 of 8 (Classic vs Ultimate)
+Finished game 8 (Classic vs Ultimate): 1-0 {White mates}
+--------------------------------------------------
+Results of Ultimate vs Classic (60+1, 1t, 16MB, openings.pgn):
+Elo: -0.00 +/- 240.89, nElo: 0.00 +/- 240.76
+LOS: 50.00 %, DrawRatio: 25.00 %, PairsRatio: 0.50
+Games: 8, Wins: 2, Losses: 2, Draws: 4, Points: 4.0 (50.00 %)
+Ptnml(0-2): [0, 2, 1, 0, 1], WL/DD Ratio: 0.00
+LLR: -0.00 (-0.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Finished match
+Total Time: 00:01:11 (hours:minutes:seconds)

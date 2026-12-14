@@ -1,0 +1,26 @@
+Started game 1 of 8 (Trap vs Classic)
+Finished game 1 (Trap vs Classic): 1-0 {White mates}
+Started game 2 of 8 (Classic vs Trap)
+Finished game 2 (Classic vs Trap): 1-0 {White mates}
+Started game 3 of 8 (Trap vs Classic)
+Finished game 3 (Trap vs Classic): 0-1 {Black mates}
+Started game 4 of 8 (Classic vs Trap)
+Finished game 4 (Classic vs Trap): 0-1 {Black mates}
+Started game 5 of 8 (Trap vs Classic)
+Finished game 5 (Trap vs Classic): 1/2-1/2 {Draw by insufficient mating material}
+Started game 6 of 8 (Classic vs Trap)
+Finished game 6 (Classic vs Trap): 1/2-1/2 {Draw by insufficient mating material}
+Started game 7 of 8 (Trap vs Classic)
+Finished game 7 (Trap vs Classic): 1/2-1/2 {Draw by insufficient mating material}
+Started game 8 of 8 (Classic vs Trap)
+Finished game 8 (Classic vs Trap): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Results of Trap vs Classic (60+1, 1t, 16MB, openings.pgn):
+Elo: -0.00 +/- 0.00, nElo: -nan +/- -nan
+LOS: -nan %, DrawRatio: 100.00 %, PairsRatio: -nan
+Games: 8, Wins: 2, Losses: 2, Draws: 4, Points: 4.0 (50.00 %)
+Ptnml(0-2): [0, 0, 4, 0, 0], WL/DD Ratio: 1.00
+LLR: -0.05 (-1.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Finished match
+Total Time: 00:01:05 (hours:minutes:seconds)
