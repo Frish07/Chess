@@ -24,7 +24,7 @@ pacman -S --needed git make curl mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64
 python -m venv .venv
 # Linux
 source .venv/bin/activate
-# Windows MSYS2 UCRT64: source .venv/Scripts/activate
+# Windows MSYS2 UCRT64: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python frishfish/build.py classic
 python frishfish/build.py enhanced

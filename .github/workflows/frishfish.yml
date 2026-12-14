@@ -46,7 +46,7 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-python
             mingw-w64-ucrt-x86_64-python-pip
-      - run: python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
-      - run: .venv/Scripts/python frishfish/build.py classic --cxx g++
-      - run: .venv/Scripts/python frishfish/build.py enhanced --cxx g++
-      - run: .venv/Scripts/python frishfish/smoke.py frishfish/.build/classic.exe frishfish/.build/enhanced.exe
+      - run: python -m venv .venv && .venv/bin/python.exe -m pip install -r requirements.txt
+      - run: .venv/bin/python.exe frishfish/build.py classic --cxx g++
+      - run: .venv/bin/python.exe frishfish/build.py enhanced --cxx g++
+      - run: .venv/bin/python.exe frishfish/smoke.py frishfish/.build/classic.exe frishfish/.build/enhanced.exe
