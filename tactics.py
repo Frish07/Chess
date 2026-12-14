@@ -190,6 +190,8 @@ def start():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--engine", choices=["native", "stockfish"], default="stockfish")
+    parser.add_argument("--depth", type=int, default=5, help="native search depth in plies")
     parser.add_argument("--fen", default=chess.STARTING_FEN)
     parser.add_argument("--moves", nargs="*", default=[])
     parser.add_argument("--nodes", type=int, default=500000)
@@ -198,6 +200,17 @@ if __name__ == "__main__":
     board = chess.Board(args.fen)
     for token in args.moves:
         board.push_san(token)
-    with start() as engine:
-        print(json.dumps(analyse(board, engine, args.nodes, args.tolerance),
-                         ensure_ascii=False, indent=2))
+    if args.engine == "native":
+        from native import Search
+
+        result = Search(args.nodes).run(board, args.depth)
+        book, avoided = repertoire(board)
+        result.update(lines=list(book), deviation=avoided)
+        if result["move"]:
+            chosen = chess.Move.from_uci(result["move"])
+            result.update(motifs=motifs(board, chosen),
+                          plan=[n for n, (m, ours) in book.items() if ours and chosen == m])
+    else:
+        with start() as engine:
+            result = analyse(board, engine, args.nodes, args.tolerance)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
