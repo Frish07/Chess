@@ -1,0 +1,26 @@
+Started game 1 of 8 (Enhanced vs Classic)
+Finished game 1 (Enhanced vs Classic): 1/2-1/2 {Draw by fifty moves rule}
+Started game 2 of 8 (Classic vs Enhanced)
+Finished game 2 (Classic vs Enhanced): 0-1 {Black mates}
+Started game 3 of 8 (Enhanced vs Classic)
+Finished game 3 (Enhanced vs Classic): 0-1 {Black mates}
+Started game 4 of 8 (Classic vs Enhanced)
+Finished game 4 (Classic vs Enhanced): 1-0 {White mates}
+Started game 5 of 8 (Enhanced vs Classic)
+Finished game 5 (Enhanced vs Classic): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 6 of 8 (Classic vs Enhanced)
+Finished game 6 (Classic vs Enhanced): 1-0 {White mates}
+Started game 7 of 8 (Enhanced vs Classic)
+Finished game 7 (Enhanced vs Classic): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 8 of 8 (Classic vs Enhanced)
+Finished game 8 (Classic vs Enhanced): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of Enhanced vs Classic (60+1, 1t, 16MB, openings.pgn):
+Elo: -88.74 +/- 243.16, nElo: -109.87 +/- 240.76
+LOS: 18.55 %, DrawRatio: 25.00 %, PairsRatio: 0.50
+Games: 8, Wins: 1, Losses: 3, Draws: 4, Points: 3.0 (37.50 %)
+Ptnml(0-2): [1, 1, 1, 1, 0], WL/DD Ratio: 0.00
+LLR: -0.05 (-1.7%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Finished match
+Total Time: 00:00:22 (hours:minutes:seconds)

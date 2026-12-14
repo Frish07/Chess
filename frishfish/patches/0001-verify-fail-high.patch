@@ -1,0 +1,81 @@
+diff --git a/src/engine.cpp b/src/engine.cpp
+index 3179efa..bc5b23c 100644
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -16,6 +16,8 @@
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++// Modified by the FrishFish project on 2026-12-14.
++
+ #include "engine.h"
+ 
+ #include <algorithm>
+@@ -106,6 +108,8 @@ Engine::Engine(std::optional<std::filesystem::path> path) :
+ 
+     options.add("Skill Level", Option(20, 0, 20));
+ 
++    options.add("FrishFish Verify Fail High", Option(false));
++
+     options.add("Move Overhead", Option(10, 0, 5000));
+ 
+     options.add("nodestime", Option(0, 0, 10000));
+diff --git a/src/misc.cpp b/src/misc.cpp
+index b05e8e8..ba06fc7 100644
+--- a/src/misc.cpp
++++ b/src/misc.cpp
+@@ -16,6 +16,8 @@
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++// Modified by the FrishFish project on 2026-12-14.
++
+ #include "misc.h"
+ 
+ #include <array>
+@@ -140,7 +142,7 @@ class Logger {
+ //      Stockfish version
+ std::string engine_version_info() {
+     std::stringstream ss;
+-    ss << "Stockfish " << version << std::setfill('0');
++    ss << "FrishFish / Stockfish " << version << std::setfill('0');
+ 
+     if constexpr (version == "dev")
+     {
+diff --git a/src/search.cpp b/src/search.cpp
+index b7e6329..7a776b9 100644
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -16,6 +16,8 @@
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
++// Modified by the FrishFish project on 2026-12-14.
++
+ #include "search.h"
+ 
+ #include <algorithm>
+@@ -310,6 +312,7 @@ bool Search::Worker::iterative_deepening() {
+             mainThread->iterValue.fill(mainThread->bestPreviousScore);
+     }
+ 
++    const bool verifyFailHigh = bool(options["FrishFish Verify Fail High"]);
+     usize multiPV = usize(options["MultiPV"]);
+     Skill skill(options["Skill Level"], options["UCI_LimitStrength"] ? int(options["UCI_Elo"]) : 0);
+ 
+@@ -389,8 +392,14 @@ bool Search::Worker::iterative_deepening() {
+             {
+                 // Adjust the effective depth searched, but ensure at least one
+                 // effective increment for every four searchAgain steps (see issue #2717).
++                // Test the first two fail-high bounds at the iteration depth. A shallow
++                // retry can hide a countertactic and turn an unstable lower bound into a
++                // misleading exact root score. Keep the upstream time-manager adjustment.
++                const bool verifyDepth =
++                  verifyFailHigh && rootDepth >= 8 && failedHighCnt <= 2;
++                const int failHighReduction = verifyDepth ? 0 : failedHighCnt;
+                 Depth adjustedDepth =
+-                  std::max(1, rootDepth - failedHighCnt - 3 * (searchAgainCounter + 1) / 4);
++                  std::max(1, rootDepth - failHighReduction - 3 * (searchAgainCounter + 1) / 4);
+                 rootDelta = beta - alpha;
+                 bestValue = search<Root>(rootPos, ss, alpha, beta, adjustedDepth, false);
+ 

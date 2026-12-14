@@ -1,0 +1,23 @@
+{
+  "mode": "enhanced",
+  "upstream": {
+    "url": "https://github.com/official-stockfish/Stockfish.git",
+    "tag": "sf_19",
+    "commit": "edb0d9db6731067ec50ce619ff372b463bc4dd5d",
+    "network": "nn-1a298aa575a0.nnue",
+    "network_sha256": "1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2"
+  },
+  "architecture": "x86-64-avx2",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "make_command": [
+    "make",
+    "-j3",
+    "build",
+    "ARCH=x86-64-avx2",
+    "COMP=gcc"
+  ],
+  "binary_sha256": "a4e120fc509bebe767246d591d7c28b6a5ced31270728587d1e3650f100d6428",
+  "patches": {
+    "0001-verify-fail-high.patch": "2c8349e357128add077c9e323902da8da9738f2c9ac0c09983eaba9c9aba3c2e"
+  }
+}

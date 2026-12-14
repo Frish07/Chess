@@ -1,0 +1,11 @@
+[
+  {"id":"legal-accepted","category":"tactical","moves":"e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1","best":["c4f7"],"mate":2},
+  {"id":"lasker-promotion","category":"tactical","moves":"d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2","best":["f2g1n"]},
+  {"id":"noahs-ark","category":"tactical","moves":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5","best":["c5c4"]},
+  {"id":"mate-in-3","category":"mate","fen":"8/8/Q7/8/8/8/5K2/3k4 w - - 0 1","mate":3},
+  {"id":"mate-in-4","category":"mate","fen":"8/8/8/K7/8/8/1k6/4Q3 w - - 0 1","mate":4},
+  {"id":"mate-in-5","category":"mate","fen":"8/8/4K3/5Q2/8/8/k7/8 w - - 0 1","mate":5},
+  {"id":"legal-defence","category":"defence","moves":"e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5","best":["c6e5"]},
+  {"id":"isolated-pawn","category":"strategic","moves":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 exd5 Bd3 Bb7 O-O Nbd7"},
+  {"id":"carlsbad","category":"strategic","moves":"d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8"}
+]
