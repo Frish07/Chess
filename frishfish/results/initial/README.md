@@ -11,6 +11,7 @@ Linux x64, AMD EPYC 9V74, GCC 14.2.0, `ARCH=x86-64-avx2`, 1 поток и Hash 1
 | [Classic vs Classic](baseline-final/summary.json) | 4 000 / 4 000 узлов | 1 / 6 / 1 | 50% | 0 | весь диапазон |
 | [Патч выключен](ablation-off/summary.json) | 4 000 / 4 000 узлов | 1 / 6 / 1 | 50% | 0 | весь диапазон |
 | [Enhanced vs Classic](equal/summary.json) | 4 000 / 4 000 узлов | 1 / 7 / 0 | 56,25% | +44 | весь диапазон |
+| [Enhanced vs Classic](equal-8000/summary.json) | 8 000 / 8 000 узлов | 2 / 3 / 3 | 43,75% | −44 | весь диапазон |
 | [Enhanced vs Classic, удвоенный бюджет](double/summary.json) | 8 000 / 4 000 узлов | 4 / 4 / 0 | 75% | +191 | от −447 до ∞ |
 | [Enhanced vs Classic, равное время](equal-time/summary.json) | 20 / 20 мс | 4 / 4 / 0 | 75% | +191 | от −447 до ∞ |
 

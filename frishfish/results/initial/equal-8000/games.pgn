@@ -1,0 +1,87 @@
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "INSUFFICIENT_MATERIAL"]
+
+1. c4 e5 2. Nc3 Nf6 3. g3 d5 4. cxd5 Nxd5 5. Bg2 Nb6 6. Nf3 Nc6 7. O-O Be7 8. d3 O-O 9. a3 a5 10. Be3 Be6 11. Rc1 h6 12. Re1 Nd5 13. Nxd5 Bxd5 14. Qa4 Bd6 15. Qb5 Ne7 16. Nd2 Bxg2 17. Kxg2 b6 18. Nc4 Re8 19. Bd2 Nf5 20. Bc3 Qg5 21. Qc6 Rab8 22. Qe4 Rbc8 23. h3 h5 24. b4 axb4 25. Bxb4 Bxb4 26. axb4 g6 27. e3 Qe7 28. Nd2 c5 29. bxc5 Rxc5 30. Rxc5 Qxc5 31. Qc4 Qxc4 32. Nxc4 b5 33. Nb6 Rd8 34. Rb1 Rxd3 35. Rxb5 e4 36. g4 Nd6 37. Rc5 hxg4 38. hxg4 Kg7 39. Nd7 Rd2 40. Nb6 Rd3 41. Nd7 Rd2 42. Re5 Nc4 43. Rxe4 Nxe3+ 44. Rxe3 Rxd7 45. Rc3 Rd2 46. Kg3 Rd5 47. Re3 g5 48. Kg2 Rb5 49. Kh3 Kg6 50. Ra3 Re5 51. Ra4 Rb5 52. Kg2 f5 53. Ra6+ Kg7 54. gxf5 Re5 55. Rg6+ Kf7 56. Rxg5 Rc5 57. Rg3 Rc7 58. Rb3 Re7 59. f6 Ra7 60. Rf3 Ra5 61. Rf4 Rg5+ 62. Kf3 Rg1 63. Ra4 Kxf6 64. Ke2 Rb1 65. Ke3 Kg7 66. Kf3 Rb5 67. Kg3 Kg6 68. Kf3 Rc5 69. Kg2 Rf5 70. Rg4+ Kh7 71. f3 Rb5 72. Kg3 Kh6 73. Re4 Rc5 74. f4 Kh5 75. Re5+ Rxe5 76. fxe5 Kg5 77. e6 Kf6 78. Kf3 Kxe6 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. c4 e5 2. Nc3 Nf6 3. g3 d5 4. cxd5 Nxd5 5. Bg2 Nxc3 6. bxc3 Bd6 7. Nf3 Nc6 8. O-O O-O 9. d4 Bg4 10. h3 Bd7 11. Qd3 Qe7 12. Ng5 f5 13. dxe5 Nxe5 14. Qd5+ Kh8 15. Bf4 h6 16. Bxe5 Bxe5 17. Nf3 Bxc3 18. Nh4 Be8 19. Rac1 c6 20. Nxf5 Qa3 21. Qf3 Bb2 22. Rc2 Qxa2 23. e4 Qa3 24. Qe2 Be5 25. Rb1 b5 26. f4 Bc7 27. Kh2 Rd8 28. Rd1 Rxd1 29. Qxd1 Rf6 30. h4 a5 31. Bh3 Qf8 32. Nd4 Rd6 33. e5 Rd8 34. Qa1 Qb4 35. Ne6 Rd2+ 36. Rxd2 Qxd2+ 37. Bg2 Bb6 38. Qa3 b4 39. Qf3 Qc2 40. f5 Qc3 41. Qe2 Be3 42. f6 Qxe5 43. fxg7+ Kg8 44. Qf3 Bg1+ 45. Kh1 Bc5 46. Qf8+ Bxf8 47. gxf8=Q+ Kh7 48. Qxe8 Qa1+ 49. Kh2 Qb2 50. Kh3 Qe5 51. Be4+ Qxe4 52. Qf7+ Kh8 53. Qg7# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 c5 5. cxd5 cxd4 6. Qxd4 exd5 7. Bg5 Be7 8. e3 O-O 9. Be2 h6 10. Bxf6 Bxf6 11. Qd2 Be6 12. Rd1 Qb6 13. O-O Rd8 14. Nd4 Bxd4 15. exd4 Nd7 16. Bd3 Nf6 17. Rfe1 Kf8 18. Bb1 Bg4 19. f3 Bd7 20. Re5 Bc6 21. g4 Re8 22. Kg2 Ng8 23. Ne2 Rxe5 24. dxe5 Re8 25. f4 Bd7 26. h3 Ne7 27. Nd4 Nc6 28. Nf3 d4 29. Qc2 Be6 30. Qh7 Bd5 31. Qh8+ Ke7 32. Qxg7 Qxb2+ 33. Kg3 Rd8 34. Bf5 Qxa2 35. Rd2 Qa3 36. Rd3 Qb4 37. Qxh6 Bxf3 38. Qh4+ Ke8 39. Kxf3 a5 40. g5 a4 41. Qh7 Qe7 42. Kg2 Rb8 43. Be4 Rd8 44. h4 a3 45. g6 fxg6 46. Bxg6+ Kd7 47. Rxa3 Rh8 48. Qxe7+ Nxe7 49. h5 Ke6 50. Rg3 Nxg6 51. hxg6 b5 52. Kf3 d3 53. g7 Rg8 54. Ke4 d2 55. f5+ Kf7 56. Rd3 Rxg7 57. Rxd2 Rg4+ 58. Kf3 Rg1 59. Rd7+ Ke8 60. e6 b4 61. Kf4 b3 62. Rb7 b2 63. Rxb2 Ke7 64. Rb7+ Kd6 65. Ra7 Rg8 66. Rd7+ Kc6 67. f6 Rg6 68. Kf5 Rg1 69. f7 Rf1+ 70. Ke5 Rf3 71. Rd8 Re3+ 72. Kf4 Re2 73. f8=Q Rf2+ 74. Ke5 Rh2 75. Qd6+ Kb5 76. Rb8+ Ka4 77. Qa6# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 c5 5. cxd5 cxd4 6. Qxd4 exd5 7. Bg5 Be7 8. Qd2 Be6 9. e3 Nc6 10. Bd3 Qb6 11. O-O O-O 12. Nd4 Nxd4 13. exd4 Rfe8 14. Rfe1 Rac8 15. h3 h6 16. Bxh6 gxh6 17. Qxh6 Qxb2 18. Re5 Qxa1+ 19. Bb1 Ne4 20. Rh5 Bf6 21. Nxe4 Qxb1+ 22. Kh2 Bg7 23. Rg5 Kf8 24. Qxg7+ Ke7 25. Qf6+ Kd7 26. Rxd5+ Kc6 27. Rd6+ Kc7 28. Qe5 Bf5 29. Re6+ Kd7 30. Qd6# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "FIFTY_MOVES"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O d6 6. Bxc6+ bxc6 7. d4 exd4 8. Nxd4 c5 9. Nc6 Qd7 10. Na5 Qa4 11. Nb3 a5 12. Nc3 Qd7 13. Re1 Be7 14. e5 dxe5 15. Qf3 Ra6 16. Rxe5 O-O 17. Nxc5 Qd4 18. Rxe7 Qxc5 19. Re1 Qf5 20. Qxf5 Bxf5 21. Bf4 Rb8 22. b3 Bxc2 23. Bxc7 Rb7 24. Bd8 Rd7 25. Bxf6 gxf6 26. Rac1 Bg6 27. Red1 Rxd1+ 28. Nxd1 Rd6 29. Ne3 Rd2 30. Ra1 a4 31. bxa4 Rd4 32. a5 Ra4 33. h3 Kg7 34. Kh2 Rxa5 35. a4 Bd3 36. g4 h5 37. gxh5 Be2 38. Rg1+ Kh7 39. Ra1 Bf3 40. Nc4 Rg5 41. h4 Rc5 42. Ne3 Ra5 43. Nc4 Rc5 44. Nb6 Bb7 45. a5 Rxh5 46. Kg3 Rb5 47. Nc4 Rb3+ 48. Ne3 Ba6 49. h5 Rb5 50. Ng4 Kg7 51. h6+ Kh7 52. Rh1 Rf5 53. Ra1 Rc5 54. Rh1 Rf5 55. f4 Be2 56. Ra1 Ba6 57. Ra2 Rc5 58. Ra3 Rc6 59. Rb3 Rc5 60. Rb6 Rxa5 61. Rxf6 Bc4 62. Kh4 Ra1 63. f5 Rh1+ 64. Kg3 Rg1+ 65. Kf4 Rf1+ 66. Ke5 Re1+ 67. Kd4 Rg1 68. Ne5 Bb3 69. Nf3 Rg3 70. Ke4 Bd5+ 71. Kxd5 Rxf3 72. Kd6 Rd3+ 73. Kc7 Ra3 74. Rxf7+ Kxh6 75. Kb7 Ra2 76. Kb6 Rb2+ 77. Kc6 Rb8 78. Ra7 Rb1 79. Ra8 Kg7 80. Rd8 Rc1+ 81. Kb6 Kf7 82. Rd7+ Ke8 83. Rh7 Rf1 84. Kc7 Rxf5 85. Rh1 Rf7+ 86. Kc8 Rf3 87. Rd1 Kf8 88. Rb1 Rf5 89. Kd7 Rf3 90. Ke6 Rf2 91. Rc1 Rg2 92. Rf1+ Kg8 93. Rb1 Rg7 94. Rb8+ Kh7 95. Rb1 Kg8 96. Kf5 Kh7 97. Ke5 Rf7 98. Rh1+ Kg8 99. Rg1+ Kh7 100. Rc1 Ra7 101. Kd6 Ra6+ 102. Ke7 Rg6 103. Kf7 Rg7+ 104. Ke6 Kg8 105. Kd5 Rg2 106. Ke6 Rg4 107. Ke5 Rg6 108. Ra1 Rg3 109. Kf6 Kh7 110. Re1 Kg8 111. Rd1 Rg7 112. Rb1 Rd7 113. Rb8+ Kh7 114. Rb4 Rg7 115. Rh4+ Kg8 116. Rh5 Rf7+ 117. Kg6 Ra7 118. Rc5 Ra6+ 119. Kg5 Kf8 120. Rc8+ Kf7 121. Rc7+ Kg8 122. Rb7 Ra1 123. Kf5 Rf1+ 124. Ke5 Rc1 125. Kd4 Kf8 126. Kd3 Rd1+ 127. Ke4 Ke8 128. Ra7 Rh1 129. Kf3 Rd1 130. Rb7 Rg1 131. Kf2 Rc1 132. Kg2 Rc2+ 133. Kh3 Rc3+ 134. Kg2 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1/2-1/2"]
+[Termination "THREEFOLD_REPETITION"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d6 9. h3 Be6 10. d4 Bxb3 11. Qxb3 Re8 12. a4 Qb8 13. Ng5 d5 14. exd5 Na5 15. Qa2 exd4 16. axb5 axb5 17. d6 Bxd6 18. Qxf7+ Kh8 19. Rxe8+ Qxe8 20. Kf1 Nc6 21. Rxa8 Qxa8 22. Qb3 Nd8 23. cxd4 h6 24. Nf3 Qa1 25. Qc2 Nc6 26. Qxc6 Qxb1 27. Ne1 Ng8 28. Qc2 Qa2 29. b3 Qa5 30. Bd2 Qa6 31. Ke2 Ne7 32. Qe4 Qa2 33. Qd3 Nd5 34. g3 Bb4 35. Qc2 Qa3 36. Bxb4 Nxb4 37. Qxc7 Qxb3 38. Qc8+ Kh7 39. Qc5 Kg6 40. Kd2 Nd5 41. Qc2+ Qxc2+ 42. Nxc2 Kf5 43. Kd3 Nf6 44. Ne3+ Ke6 45. h4 h5 46. f3 Nd5 47. Nxd5 Kxd5 48. g4 b4 49. gxh5 b3 50. Kc3 b2 51. Kxb2 Kxd4 52. h6 gxh6 53. Kc2 Ke3 54. h5 Kf4 55. Kd2 Kxf3 56. Kd3 Kg4 57. Ke4 Kxh5 58. Kf3 Kg5 59. Kg3 h5 60. Kh3 h4 61. Kh2 Kg6 62. Kg2 Kf5 63. Kh3 Kg5 64. Kh2 Kg4 65. Kg2 h3+ 66. Kh2 Kh4 67. Kg1 Kg4 68. Kh1 Kf3 69. Kh2 Kg4 70. Kg1 Kg3 71. Kh1 Kf3 72. Kg1 Kg4 73. Kh2 Kh4 74. Kg1 1/2-1/2
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "FrishFish / Stockfish 19"]
+[Black "Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Be2 e6 5. Nf3 Nd7 6. c3 f6 7. O-O Qc7 8. Re1 O-O-O 9. Bd3 Bxd3 10. Qxd3 Re8 11. Bf4 Nh6 12. Bxh6 gxh6 13. Nbd2 fxe5 14. Nxe5 Nxe5 15. Rxe5 Bg7 16. Re3 e5 17. dxe5 Rxe5 18. Rae1 Rxe3 19. Rxe3 Qf7 20. g3 Rf8 21. Nf3 Bf6 22. Qe2 Qg6 23. h4 Kd7 24. Re7+ Kc8 25. Qe6+ Kb8 26. Qd6+ Ka8 27. Rxb7 Kxb7 28. Qxf8 a5 29. Kg2 h5 30. Qd6 Qf5 31. a3 Qg6 32. Qd7+ Kb6 33. a4 Qe4 34. Qd6 Be7 35. Qb8+ Kc5 36. b3 Bf6 37. b4+ axb4 38. cxb4+ Kc4 39. b5 c5 40. b6 Kd3 41. b7 d4 42. Qc7 Ke2 43. Qf4 Qxf4 44. gxf4 Kd3 45. b8=Q c4 46. Qb1+ Kc3 47. Qc1+ Kd3 48. Ne1+ Ke2 49. Qxc4+ d3 50. Nxd3 Kd2 51. Ne5 Bg7 52. Qc7 Bxe5 53. fxe5 Kd3 54. Qc5 Ke4 55. e6 Kd3 56. e7 Kd2 57. e8=Q h6 58. Qd8+ Ke1 59. Qe5# 1-0
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Stockfish 19"]
+[Black "FrishFish / Stockfish 19"]
+[Result "1-0"]
+[Termination "CHECKMATE"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Be2 e6 5. Nf3 h6 6. O-O Ne7 7. c3 Nd7 8. a4 a6 9. a5 Bxb1 10. Rxb1 Qxa5 11. b4 Qc7 12. h4 h5 13. Bg5 Nf5 14. Bd3 g6 15. Qd2 Be7 16. g3 Nb6 17. Kg2 Nc4 18. Qf4 Na3 19. Ra1 Nb5 20. Rfc1 Kf8 21. Nd2 Kg7 22. f3 Qd8 23. Nb3 b6 24. Kf2 Kg8 25. Kg2 Nc7 26. Kf2 Nb5 27. Kg1 Kg7 28. Ra4 Ra7 29. Ra2 Nc7 30. Rh2 Nb5 31. Kf2 Ra8 32. Rch1 Nxc3 33. Qd2 Nb5 34. Qf4 f6 35. exf6+ Bxf6 36. Re1 Qe7 37. Bxf5 gxf5 38. Kf1 Bxg5 39. hxg5 Rae8 40. Rc2 Qd6 41. Qxd6 Nxd6 42. Rxc6 Nc4 43. Nc1 h4 44. Nd3 hxg3 45. Kg2 Rh5 46. Nf4 Rxg5 47. Nxd5 exd5 48. Rxe8 f4 49. Re7+ Kh8 50. Rh6+ Kg8 51. Rf6 Ne3+ 52. Kg1 b5 53. Re5 Rxe5 54. dxe5 d4 55. Rxf4 d3 56. Rd4 Nc4 57. Rxd3 Nxe5 58. Re3 Nc6 59. Re4 Kf7 60. Kg2 Kf6 61. Kxg3 Kf5 62. Kf2 Kg5 63. f4+ Kf6 64. Kg3 Kf7 65. Kh4 a5 66. bxa5 Nxa5 67. Kg5 Nc4 68. f5 Nd2 69. Rb4 Kg7 70. Rxb5 Ne4+ 71. Kf4 Nd6 72. Rb2 Kf7 73. Re2 Ne8 74. Ra2 Ng7 75. Ra7+ Kf6 76. Ra6+ Kf7 77. Ke5 Nxf5 78. Kxf5 Ke7 79. Ke5 Kd7 80. Ra3 Kc6 81. Ra6+ Kc5 82. Ra1 Kb4 83. Rc1 Kb5 84. Kf4 Ka5 85. Rb1 Ka6 86. Rb2 Ka7 87. Ke4 Ka8 88. Kd5 Ka7 89. Kc6 Ka8 90. Kc7 Ka7 91. Ra2# 1-0

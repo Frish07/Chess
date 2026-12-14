@@ -25,7 +25,7 @@ def sha256(path):
 def download_network(target):
     name = LOCK["network"]
     mirrors = (
-        f"https://raw.githubusercontent.com/official-stockfish/networks/master/{name}",
+        f"https://media.githubusercontent.com/media/official-stockfish/networks/master/{name}",
         f"https://tests.stockfishchess.org/api/nn/{name}",
     )
     errors = []

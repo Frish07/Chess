@@ -1,0 +1,127 @@
+{
+  "settings": {
+    "engines": [
+      {
+        "name": "Stockfish 19",
+        "author": "the Stockfish developers (see AUTHORS file)"
+      },
+      {
+        "name": "FrishFish / Stockfish 19",
+        "author": "the Stockfish developers (see AUTHORS file)"
+      }
+    ],
+    "binary_sha256": [
+      "2105944a67f2e77305d43aa7b337a5a7707a9323f36968817a60a385e8a10cdd",
+      "a4e120fc509bebe767246d591d7c28b6a5ced31270728587d1e3650f100d6428"
+    ],
+    "openings_sha256": "8566cef53dedd1c4232c502adc2e6d72ee92df4c1f8fb32fb62f2aaa700855cc",
+    "seed": 190,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "chess_version": "1.11.2",
+    "budgets": [
+      8000,
+      8000
+    ],
+    "unit": "nodes",
+    "verify": true,
+    "threads": 1,
+    "hash_mb": 16,
+    "max_plies": 450
+  },
+  "games": [
+    {
+      "pair": 1,
+      "candidate": "white",
+      "result": "1/2-1/2",
+      "nodes": [
+        600385,
+        600336
+      ]
+    },
+    {
+      "pair": 1,
+      "candidate": "black",
+      "result": "1-0",
+      "nodes": [
+        399347,
+        384723
+      ]
+    },
+    {
+      "pair": 2,
+      "candidate": "white",
+      "result": "1-0",
+      "nodes": [
+        577567,
+        592339
+      ]
+    },
+    {
+      "pair": 2,
+      "candidate": "black",
+      "result": "1-0",
+      "nodes": [
+        216110,
+        201166
+      ]
+    },
+    {
+      "pair": 3,
+      "candidate": "white",
+      "result": "1/2-1/2",
+      "nodes": [
+        1040593,
+        1048652
+      ]
+    },
+    {
+      "pair": 3,
+      "candidate": "black",
+      "result": "1/2-1/2",
+      "nodes": [
+        568375,
+        560377
+      ]
+    },
+    {
+      "pair": 4,
+      "candidate": "white",
+      "result": "1-0",
+      "nodes": [
+        433212,
+        448270
+      ]
+    },
+    {
+      "pair": 4,
+      "candidate": "black",
+      "result": "1-0",
+      "nodes": [
+        701213,
+        688910
+      ]
+    }
+  ],
+  "unfinished": 0,
+  "wdl": {
+    "wins": 2,
+    "draws": 3,
+    "losses": 3
+  },
+  "complete_pairs": 4,
+  "wdl_rates": {
+    "wins": 0.25,
+    "draws": 0.375,
+    "losses": 0.375
+  },
+  "score": 0.4375,
+  "elo": -43.65778777002721,
+  "score_ci95_hoeffding": [
+    0,
+    1
+  ],
+  "elo_ci95": [
+    null,
+    null
+  ]
+}
