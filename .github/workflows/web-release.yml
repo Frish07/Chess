@@ -1,0 +1,116 @@
+name: FrishFish Web
+
+on:
+  push:
+    tags: ['web-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frishfish-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.page-settings.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        working-directory: web
+        run: npm ci
+      - name: Build FrishFish WASM
+        run: |
+          git clone --quiet --depth 1 --branch 6.0.9 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 6.0.9
+          "$RUNNER_TEMP/emsdk/emsdk" activate 6.0.9 --embedded
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python web/build-engine.py
+      - name: Assemble portable HTML
+        working-directory: web
+        run: npm run build
+      - name: Test offline play on desktop and phone layouts
+        working-directory: web
+        env:
+          TEST_WEBKIT: '1'
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm test
+      - name: Prepare release files
+        run: |
+          cp web/.engine/FrishFish-Web-source.tar.gz web/dist/
+          cd web/dist
+          sha256sum FrishFish.html FrishFish-Web-source.tar.gz > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrishFish-Web
+          path: web/dist/
+          if-no-files-found: error
+      - name: Check GitHub Pages settings
+        id: page-settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type | grep -Fxq workflow; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            mkdir -p web/site
+            cp web/dist/FrishFish.html web/site/index.html
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.page-settings.outputs.enabled == 'true'
+        with:
+          path: web/site
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: FrishFish-Web
+          path: release
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$RELEASE_TAG" =~ ^web-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Unexpected release tag: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          (cd release && sha256sum -c SHA256SUMS.txt)
+          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release/FrishFish.html release/FrishFish-Web-source.tar.gz release/SHA256SUMS.txt --clobber
+          else
+            gh release create "$RELEASE_TAG" release/FrishFish.html release/FrishFish-Web-source.tar.gz release/SHA256SUMS.txt \
+              --verify-tag --title "FrishFish Web ${RELEASE_TAG#web-v}" --notes-file web/RELEASE.md
+          fi
+
+  pages:
+    if: needs.build.outputs.pages == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

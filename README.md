@@ -1,5 +1,7 @@
 # Chess · тактический анализ
 
+**FrishFish Web** — шахматы с движком в одном HTML-файле. [Релиз](https://github.com/Frish07/Chess/releases/latest) · [Интерфейс и сборка](web/README.md)
+
 **FrishFish** — отдельный C++ модуль для исследований на базе Stockfish. [Сборка и сравнение](frishfish/README.md) · [План исследований](ROADMAP.md)
 
 Два режима для Python 3.10+. По умолчанию используется Stockfish. Для собственного поиска достаточно установить зависимости Python.

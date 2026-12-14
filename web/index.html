@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru" data-state="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a19">
+  <title>FrishFish · Шахматы</title>
+  <style>/* APP_CSS */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">♞</span><strong>Frish<span>Fish</span></strong></div>
+    <div class="connection"><i aria-hidden="true"></i> Локальная игра</div>
+  </header>
+  <main class="layout">
+    <section class="table" aria-label="Шахматная доска">
+      <div class="player" id="top-player"></div>
+      <div class="board-frame">
+        <div id="board" class="board" role="group" aria-label="Клетки шахматной доски"></div>
+      </div>
+      <div class="player player-bottom" id="bottom-player"></div>
+    </section>
+    <aside class="sidebar" aria-label="Настройки и история партии">
+      <section class="card settings">
+        <div class="settings-head">
+          <h1>Игра с движком</h1>
+          <button type="button" class="icon-button flip" id="flip" title="Перевернуть доску" aria-label="Перевернуть доску" aria-pressed="false">⇅</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">
+          <i aria-hidden="true"></i><span id="status-text">Загрузка движка…</span>
+        </div>
+        <fieldset>
+          <legend>Сложность</legend>
+          <div class="segments difficulty">
+            <label><input type="radio" name="level" value="starter"><span>Новичок</span></label>
+            <label><input type="radio" name="level" value="casual"><span>Любитель</span></label>
+            <label><input type="radio" name="level" value="club" checked><span>Клубный</span></label>
+            <label><input type="radio" name="level" value="master"><span>Мастер</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Сторона</legend>
+          <div class="segments side">
+            <label><input type="radio" name="color" value="w" checked><span><b class="piece-icon" data-piece="wP"></b>Белые</span></label>
+            <label><input type="radio" name="color" value="b"><span><b class="piece-icon" data-piece="bP"></b>Чёрные</span></label>
+            <label><input type="radio" name="color" value="random"><span><b class="side-icon" aria-hidden="true">↔</b>Случайно</span></label>
+          </div>
+        </fieldset>
+        <details class="engine-options">
+          <summary>Режим движка <span id="mode-label">Classic</span></summary>
+          <label class="sr-only" for="mode">Режим движка</label>
+          <select id="mode">
+            <option>Classic</option><option>Enhanced</option><option>Tactical</option><option>Trap</option>
+            <option value="Deep_Analysis">Deep Analysis</option><option>Experimental</option><option>Ultimate</option>
+          </select>
+        </details>
+        <button type="button" class="primary" id="start">Новая партия <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="card history">
+        <div class="history-head">
+          <h2>Ходы</h2>
+          <div class="history-actions">
+            <button type="button" class="icon-button" id="undo" aria-label="Отменить ход" title="Отменить ход" disabled>↶</button>
+            <button type="button" class="icon-button" id="pgn" aria-label="Скачать PGN" title="Скачать PGN" disabled>↓</button>
+          </div>
+        </div>
+        <div id="move-list" class="move-list"><p>Здесь появятся ходы партии</p></div>
+      </section>
+    </aside>
+  </main>
+  <footer class="footer"><details><summary>Об игре и лицензиях</summary><div id="credits">/* CREDITS */</div></details></footer>
+  <dialog id="promotion" aria-labelledby="promotion-title">
+    <h2 id="promotion-title">Превращение пешки</h2>
+    <div id="promotion-choices"></div>
+    <form method="dialog"><button class="icon-button" value="cancel">Отмена</button></form>
+  </dialog>
+  <noscript><p class="notice">Для игры включите JavaScript в браузере.</p></noscript>
+  <script type="application/octet-stream" id="engine-js">/* ENGINE_JS */</script>
+  <script type="application/octet-stream" id="engine-wasm">/* ENGINE_WASM */</script>
+  <script>/* APP_JS */</script>
+</body>
+</html>
