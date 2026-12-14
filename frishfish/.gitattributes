@@ -1,3 +1,4 @@
 # Unified diff context lines begin with a space, including blank lines.
 *.patch text eol=lf -whitespace
 data/openings.pgn whitespace=-blank-at-eof
+cpp/* text eol=lf

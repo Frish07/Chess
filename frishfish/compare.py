@@ -14,8 +14,11 @@ import chess.pgn
 from build import ROOT, sha256
 
 
+MODES = ("Classic", "Enhanced", "Tactical", "Trap", "Deep_Analysis", "Experimental", "Ultimate")
+
+
 @contextmanager
-def engine(path, verify=False, hash_mb=16):
+def engine(path, verify=False, hash_mb=16, mode=None):
     with chess.engine.SimpleEngine.popen_uci(str(Path(path).resolve()), timeout=60) as client:
         client.configure({"Threads": 1, "Hash": hash_mb, "SyzygyPath": "<empty>"})
         option = "FrishFish Verify Fail High"
@@ -23,6 +26,8 @@ def engine(path, verify=False, hash_mb=16):
             client.configure({option: verify})
         elif verify:
             raise ValueError(f"{path} does not expose {option}")
+        if mode:
+            client.configure({"FrishFish Mode": mode})
         yield client
 
 
@@ -102,13 +107,14 @@ def main(args):
     scores, pairs, games = [], [], []
     with ExitStack() as stack:
         engines = [stack.enter_context(engine(args.baseline, hash_mb=args.hash_mb)),
-                   stack.enter_context(engine(args.candidate, args.verify, args.hash_mb))]
+                   stack.enter_context(engine(args.candidate, args.verify, args.hash_mb, args.mode))]
         meta = {"engines": [e.id for e in engines],
                 "binary_sha256": [sha256(p) for p in (args.baseline, args.candidate)],
                 "openings_sha256": sha256(args.openings), "seed": args.seed,
                 "platform": platform.platform(), "chess_version": chess.__version__,
                 "budgets": values, "unit": args.unit, "verify": args.verify,
-                "threads": 1, "hash_mb": args.hash_mb, "max_plies": args.max_plies}
+                "mode": args.mode or "Classic", "threads": 1, "hash_mb": args.hash_mb,
+                "max_plies": args.max_plies}
         with (args.out / "games.pgn").open("w", encoding="utf-8") as pgn:
             for index, opening in enumerate(openings, 1):
                 pair = []
@@ -136,6 +142,7 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--mode", choices=MODES, help="Candidate FrishFish UCI mode")
     parser.add_argument("--pairs", type=int, default=8)
     parser.add_argument("--openings", type=Path, default=ROOT / "data/openings.pgn")
     parser.add_argument("--seed", type=int, default=190)

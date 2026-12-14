@@ -9,7 +9,7 @@ import chess
 import chess.engine
 
 from build import ROOT, sha256
-from compare import engine
+from compare import MODES, engine
 
 
 def position(case):
@@ -31,10 +31,10 @@ def search(client, board, nodes, root=None, depth=None):
             "depth": info["depth"], "nodes": info.get("nodes"), "seconds": info.get("time")}
 
 
-def evaluate(engine_path, verify, oracle_path, suite, nodes, depths, oracle_nodes):
+def evaluate(engine_path, verify, oracle_path, suite, nodes, depths, oracle_nodes, mode=None):
     fixtures = json.loads(suite.read_text(encoding="utf-8"))
     results = []
-    with engine(engine_path, verify) as candidate, engine(oracle_path) as oracle:
+    with engine(engine_path, verify, mode=mode) as candidate, engine(oracle_path) as oracle:
         for case in fixtures:
             board = position(case)
             shallow, deep = [search(candidate, board, nodes, depth=d) for d in depths]
@@ -87,6 +87,7 @@ if __name__ == "__main__":
     parser.add_argument("reference", type=Path)
     parser.add_argument("--positions", type=Path, default=ROOT / "data/positions.json")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--mode", choices=MODES, help="Candidate FrishFish UCI mode")
     parser.add_argument("--nodes", type=int, default=50000)
     parser.add_argument("--depths", nargs=2, type=int, default=[8, 16])
     parser.add_argument("--reference-nodes", type=int, default=300000)
@@ -95,11 +96,11 @@ if __name__ == "__main__":
     if not 0 < args.depths[0] < args.depths[1] or not 0 < args.nodes < args.reference_nodes:
         parser.error("Use increasing positive depths and a higher reference node budget")
     rows = evaluate(args.candidate, args.verify, args.reference, args.positions, args.nodes,
-                    args.depths, args.reference_nodes)
+                    args.depths, args.reference_nodes, args.mode)
     report = {"settings": {"candidate": sha256(args.candidate), "reference": sha256(args.reference),
                            "positions_sha256": sha256(args.positions), "nodes": args.nodes,
                            "depths": args.depths, "reference_nodes": args.reference_nodes,
-                           "verify": args.verify, "threads": 1, "hash_mb": 16},
+                           "verify": args.verify, "mode": args.mode or "Classic", "threads": 1, "hash_mb": 16},
               "metrics": summarize(rows), "positions": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as stream:

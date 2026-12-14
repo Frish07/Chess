@@ -4,13 +4,17 @@ on:
   push:
     paths:
       - 'frishfish/**'
+      - '!frishfish/results/**'
       - '.github/workflows/frishfish.yml'
       - 'requirements.txt'
+      - 'tactics.py'
   pull_request:
     paths:
       - 'frishfish/**'
+      - '!frishfish/results/**'
       - '.github/workflows/frishfish.yml'
       - 'requirements.txt'
+      - 'tactics.py'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +32,7 @@ jobs:
       - run: python frishfish/build.py classic
       - run: python frishfish/build.py enhanced
       - run: python frishfish/smoke.py frishfish/.build/classic frishfish/.build/enhanced
+      - run: python frishfish/smoke_modes.py frishfish/.build/enhanced
   windows:
     runs-on: windows-latest
     defaults:
@@ -50,3 +55,4 @@ jobs:
       - run: .venv/bin/python.exe frishfish/build.py classic --cxx g++
       - run: .venv/bin/python.exe frishfish/build.py enhanced --cxx g++
       - run: .venv/bin/python.exe frishfish/smoke.py frishfish/.build/classic.exe frishfish/.build/enhanced.exe
+      - run: .venv/bin/python.exe frishfish/smoke_modes.py frishfish/.build/enhanced.exe

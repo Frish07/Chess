@@ -1,0 +1,419 @@
+diff --git a/src/engine.cpp b/src/engine.cpp
+index bc5b23c..f9010e6 100644
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -108,6 +108,11 @@ Engine::Engine(std::optional<std::filesystem::path> path) :
+ 
+     options.add("Skill Level", Option(20, 0, 20));
+ 
++    options.add("FrishFish Mode",
++                Option("Classic var Classic var Enhanced var Tactical var Trap var Deep_Analysis "
++                       "var Experimental var Ultimate", "Classic"));
++    options.add("FrishFish Mate Moves", Option(3, 1, 5));
++    options.add("FrishFish Research Nodes", Option(12000, 0, 1000000));
+     options.add("FrishFish Verify Fail High", Option(false));
+ 
+     options.add("Move Overhead", Option(10, 0, 5000));
+diff --git a/src/search.cpp b/src/search.cpp
+index 7a776b9..faf7d9d 100644
+--- a/src/search.cpp
++++ b/src/search.cpp
+@@ -37,6 +37,7 @@
+ 
+ #include "bitboard.h"
+ #include "evaluate.h"
++#include "frishfish_modes.h"
+ #include "history.h"
+ #include "misc.h"
+ #include "movegen.h"
+@@ -161,6 +162,48 @@ bool is_shuffling(Move move, Stack* const ss, const Position& pos) {
+         && (ss - 2)->currentMove.from_sq() == (ss - 4)->currentMove.to_sq();
+ }
+ 
++const FrishFish::TrapLine* find_trap(const Position& pos, bool report) {
++    if (pos.is_chess960())
++        return nullptr;
++    for (const auto& entry : FrishFish::TrapBook)
++    {
++        StateInfo initial, offered, accepted;
++        Position candidate;
++        if (candidate.set(entry.fen, false, &initial))
++            continue;
++        if (initial.key == pos.state()->key)
++            return &entry;
++        if (!report || !*entry.reply || !pos.state()->previous)
++            continue;
++        const Move move = UCIEngine::to_move(candidate, entry.move);
++        if (!move)
++            continue;
++        candidate.do_move(move, offered, nullptr);
++        if (offered.key != pos.state()->previous->key)
++            continue;
++        const Move reply = UCIEngine::to_move(candidate, entry.reply);
++        if (!reply)
++            continue;
++        candidate.do_move(reply, accepted, nullptr);
++        sync_cout << "info string FrishFish trap " << entry.name
++                  << (accepted.key == pos.state()->key ? " accepted" : " deviated") << sync_endl;
++        break;
++    }
++    return nullptr;
++}
++
++bool safe_trap(const Position& pos, const RootMove& top, const RootMove& candidate) {
++    if (top.tbRank != candidate.tbRank || top.is_inexact() || candidate.is_inexact()
++        || !top.previousScoreExact || !candidate.previousScoreExact)
++        return false;
++    const auto close = [&pos](Value best, Value theme) {
++        return !is_decisive(best) && !is_decisive(theme)
++            && UCIEngine::to_cp(theme, pos) >= -50
++            && std::abs(UCIEngine::to_cp(best, pos) - UCIEngine::to_cp(theme, pos)) <= 12;
++    };
++    return close(top.score, candidate.score) && close(top.previousScore, candidate.previousScore);
++}
++
+ }  // namespace
+ 
+ Search::Worker::Worker(SharedState&                    sharedState,
+@@ -190,9 +233,99 @@ void Search::Worker::ensure_network_replicated() {
+     (void) (network[numaAccessToken]);
+ }
+ 
++bool Search::Worker::research_prelude() {
++    const auto& mode = options["FrishFish Mode"];
++    const bool tactical = mode == "Tactical" || mode == "Ultimate";
++    const bool monteCarlo = mode == "Experimental";
++    if (mode == "Trap")
++        find_trap(rootPos, true);
++    if ((!tactical && !monteCarlo) || limits.ponderMode || limits.npmsec || options["MultiPV"] != 1
++        || Skill(options["Skill Level"], options["UCI_LimitStrength"] ? int(options["UCI_Elo"]) : 0)
++             .enabled())
++        return false;
++
++    const u64 requested = u64(int(options["FrishFish Research Nodes"]));
++    const u64 allowance = limits.nodes ? std::min(requested, limits.nodes / 5) : requested;
++    const TimePoint started = now();
++    const TimePoint timeLimit = limits.movetime ? limits.movetime
++                              : limits.use_time_management()
++                                  ? main_manager()->tm.maximum()
++                                  : 0;
++    const TimePoint timeSlice = timeLimit ? std::min(TimePoint(80), timeLimit / 8) : 0;
++    auto exhausted = [&] {
++        return threads.stop || u64(nodes) >= allowance
++            || (timeLimit && now() - started >= timeSlice);
++    };
++    if (exhausted())
++        return false;
++
++    std::vector<Move> allowed;
++    for (const auto& root : rootMoves)
++        allowed.push_back(root.pv[0]);
++
++    if (tactical)
++    {
++        int maxPlies = 2 * int(options["FrishFish Mate Moves"]) - 1;
++        if (limits.mate)
++            maxPlies = std::min(maxPlies, 2 * std::min(limits.mate, 5) - 1);
++        if (limits.depth)
++            maxPlies = std::min(maxPlies, limits.depth);
++        auto visit = [&] { ++nodes; };
++        FrishFish::Refutations refutations;
++        for (int plies = 1; plies <= maxPlies && !exhausted(); plies += 2)
++        {
++            bool drawDependent = false;
++            auto proof = FrishFish::prove_mate(rootPos, allowed, plies, true, exhausted, visit,
++                                              refutations, drawDependent);
++            if (!proof)
++                continue;
++
++            auto best = std::find(rootMoves.begin(), rootMoves.end(), proof->pv.front());
++            std::rotate(rootMoves.begin(), best, best + 1);
++            auto& leader = rootMoves.front();
++            leader.pv.assign(proof->pv.begin(), proof->pv.end());
++            rootDepth = leader.selDepth = int(proof->pv.size());
++            leader.score = leader.uciScore = leader.averageScore = mate_in(rootDepth);
++            sync_cout << "info string FrishFish mate proof plies " << rootDepth << " leaves "
++                      << proof->leaves << " nodes " << u64(nodes) << sync_endl;
++            return true;
++        }
++        sync_cout << "info string FrishFish mate proof inconclusive nodes " << u64(nodes) << sync_endl;
++        return false;
++    }
++
++    auto play = [&](Move move, StateInfo& state) { do_move(rootPos, move, state, nullptr); };
++    auto undo = [&](Move move) { undo_move(rootPos, move); };
++    optimism[WHITE] = optimism[BLACK] = 0;
++    auto value = [&](const Position& pos) {
++        if (pos.checkers())
++            return std::tanh(double(pos.non_pawn_material(pos.side_to_move())
++                                   - pos.non_pawn_material(~pos.side_to_move())) / 2400.0);
++        return std::tanh(double(evaluate(pos)) / 500.0);
++    };
++
++    std::deque<FrishFish::MonteCarloNode> tree;
++    tree.emplace_back(rootPos, allowed);
++    auto& root = tree.front();
++    while (!exhausted() && root.visits < 512 && !root.edges.empty() && !rootPos.is_draw(0))
++        FrishFish::simulate(rootPos, root, tree, 6, exhausted, play, undo, value);
++    if (root.visits)
++    {
++        auto hint = std::max_element(root.edges.begin(), root.edges.end(), [](const auto& a, const auto& b) {
++            return a.visits < b.visits;
++        });
++        auto best = std::find(rootMoves.begin(), rootMoves.end(), hint->move);
++        std::rotate(rootMoves.begin(), best, best + 1);
++        sync_cout << "info string FrishFish mcts hint " << UCIEngine::move(hint->move, rootPos.is_chess960())
++                  << " simulations " << root.visits << " nodes " << u64(nodes) << sync_endl;
++    }
++    return false;
++}
++
+ void Search::Worker::start_searching() {
+ 
+     accumulatorStack.reset();
++    trapSelected = false;
+ 
+     // Non-main threads go directly to iterative_deepening()
+     if (!is_mainthread())
+@@ -215,8 +348,18 @@ void Search::Worker::start_searching() {
+     }
+ 
+     // Main thread starts non-main threads, and begins own search
+-    threads.start_searching();
+-    bool uciPvSent = iterative_deepening();
++    const bool mateProved = research_prelude();
++    bool uciPvSent = false;
++    if (mateProved)
++    {
++        main_manager()->output_pv(*this, threads, tt, rootDepth);
++        uciPvSent = true;
++    }
++    else
++    {
++        threads.start_searching();
++        uciPvSent = iterative_deepening();
++    }
+ 
+     // When we reach the maximum depth, we can arrive here without a raise of
+     // threads.stop. However, if we are pondering or in an infinite search,
+@@ -243,13 +386,13 @@ void Search::Worker::start_searching() {
+     Skill   skill =
+       Skill(options["Skill Level"], options["UCI_LimitStrength"] ? int(options["UCI_Elo"]) : 0);
+ 
+-    if (!limits.depth && !skill.enabled())
++    if (!mateProved && !trapSelected && !limits.depth && !skill.enabled())
+         bestThread = threads.get_best_thread()->worker.get();
+ 
+     main_manager()->bestPreviousScore        = bestThread->rootMoves[0].score;
+     main_manager()->bestPreviousAverageScore = bestThread->rootMoves[0].averageScore;
+ 
+-    if (bestThread->rootMoves[0].pv.size() == 1
++    if (!mateProved && bestThread->rootMoves[0].pv.size() == 1
+         && bestThread->rootMoves[0].extract_ponder_from_tt(tt, rootPos))
+         uciPvSent = false;
+ 
+@@ -312,7 +455,18 @@ bool Search::Worker::iterative_deepening() {
+             mainThread->iterValue.fill(mainThread->bestPreviousScore);
+     }
+ 
+-    const bool verifyFailHigh = bool(options["FrishFish Verify Fail High"]);
++    const auto& mode = options["FrishFish Mode"];
++    const bool deepMode = mode == "Deep_Analysis";
++    const bool reportStability = mainThread && (deepMode || mode == "Ultimate");
++    const bool verifyFailHigh = mode == "Enhanced" || bool(options["FrishFish Verify Fail High"]);
++    Move previousTop = Move::none();
++    Value previousValue = VALUE_NONE;
++    int verificationPasses = 0;
++    verifyRootMoves = false;
++    std::optional<RootMove> trapChoice;
++    Move trapAnchor = Move::none();
++    Depth trapSearchDepth = 0;
++    Value trapAnchorScore = VALUE_NONE;
+     usize multiPV = usize(options["MultiPV"]);
+     Skill skill(options["Skill Level"], options["UCI_LimitStrength"] ? int(options["UCI_Elo"]) : 0);
+ 
+@@ -321,6 +475,15 @@ bool Search::Worker::iterative_deepening() {
+     if (skill.enabled())
+         multiPV = std::max(multiPV, usize(4));
+ 
++    const auto* trap = mainThread && mode == "Trap" && multiPV == 1 && !skill.enabled()
++                                 && !tbConfig.rootInTB && !limits.mate
++                     ? find_trap(rootPos, false)
++                     : nullptr;
++    const Move trapMove = trap ? UCIEngine::to_move(rootPos, trap->move) : Move::none();
++    if ((trap && std::find(rootMoves.begin(), rootMoves.end(), trapMove) != rootMoves.end())
++        || (deepMode && !skill.enabled() && !limits.mate))
++        multiPV = std::max(multiPV, usize(deepMode ? 3 : 4));
++
+     multiPV = std::min(multiPV, rootMoves.size());
+ 
+     int  searchAgainCounter = 0;
+@@ -388,6 +551,7 @@ bool Search::Worker::iterative_deepening() {
+             // Start with a small aspiration window and, in the case of a fail
+             // high/low, enlarge the window progressively.
+             int failedHighCnt = 0;
++            bool verifying = false;
+             while (true)
+             {
+                 // Adjust the effective depth searched, but ensure at least one
+@@ -401,7 +565,10 @@ bool Search::Worker::iterative_deepening() {
+                 Depth adjustedDepth =
+                   std::max(1, rootDepth - failHighReduction - 3 * (searchAgainCounter + 1) / 4);
+                 rootDelta = beta - alpha;
+-                bestValue = search<Root>(rootPos, ss, alpha, beta, adjustedDepth, false);
++                verifyRootMoves = verifying;
++                bestValue = search<Root>(rootPos, ss, alpha, beta,
++                                         verifying ? rootDepth : adjustedDepth, false);
++                verifyRootMoves = false;
+ 
+                 // Bring the best move to the front. It is critical that sorting
+                 // is done with a stable algorithm because all the values but the
+@@ -424,6 +591,16 @@ bool Search::Worker::iterative_deepening() {
+                     && nodes > NODES_LIMIT_OUTPUT)
+                     main_manager()->output_pv(*this, threads, tt, rootDepth);
+ 
++                if (deepMode && !verifying && rootDepth >= 8 && pvIdx == 0
++                    && (bestValue <= alpha || bestValue >= beta))
++                {
++                    alpha = -VALUE_INFINITE;
++                    beta = VALUE_INFINITE;
++                    verifying = true;
++                    ++verificationPasses;
++                    continue;
++                }
++
+                 // In case of failing low/high increase aspiration window and re-search,
+                 // otherwise exit the loop.
+                 if (bestValue <= alpha)
+@@ -555,6 +732,47 @@ bool Search::Worker::iterative_deepening() {
+                 rootMoves[0].inexactLower = true;
+         }
+ 
++        if (mainThread && !threads.stop && rootDepth >= 2 && !rootMoves[0].is_inexact())
++        {
++            const RootMove& top = rootMoves[0];
++            if (reportStability && previousTop)
++            {
++                const bool comparable = !is_decisive(previousValue) && !is_decisive(top.score);
++                const int drift = comparable ? std::abs(UCIEngine::to_cp(top.score, rootPos)
++                                                       - UCIEngine::to_cp(previousValue, rootPos)) : 0;
++                const bool pvChanged = top.pv[0] != previousTop;
++                const bool mateChanged = (is_mate_or_mated(previousValue) || is_mate_or_mated(top.score))
++                                      && previousValue != top.score;
++                const auto margin = multiPV > 1 && !rootMoves[1].is_inexact()
++                                                  && !is_decisive(top.score)
++                                                  && !is_decisive(rootMoves[1].score)
++                                  ? std::to_string(UCIEngine::to_cp(top.score, rootPos)
++                                                   - UCIEngine::to_cp(rootMoves[1].score, rootPos))
++                                  : "n/a";
++                sync_cout << "info string FrishFish stability depth " << rootDepth
++                          << " pv_changed " << pvChanged << " cp_drift "
++                          << (comparable ? std::to_string(drift) : "n/a") << " mate_changed "
++                          << mateChanged << " root_margin_cp " << margin
++                          << " verification_passes " << verificationPasses << sync_endl;
++            }
++            previousTop = top.pv[0];
++            previousValue = top.score;
++
++            if (trap)
++            {
++                trapChoice.reset();
++                const auto end = rootMoves.begin() + multiPV;
++                const auto theme = std::find(rootMoves.begin(), end, trapMove);
++                if (theme != end && safe_trap(rootPos, top, *theme))
++                {
++                    trapChoice = *theme;
++                    trapAnchor = top.pv[0];
++                    trapSearchDepth = rootDepth;
++                    trapAnchorScore = top.score;
++                }
++            }
++        }
++
+         // Have we found a "mate in x" after a completed iteration?
+         if (limits.mate && !threads.stop && is_mate_or_mated(rootMoves[0].score)
+             && VALUE_MATE - std::abs(rootMoves[0].score) <= 2 * limits.mate)
+@@ -629,6 +847,33 @@ bool Search::Worker::iterative_deepening() {
+     if (!mainThread)
+         return false;
+ 
++    if (trap)
++    {
++        const bool compatible = trapChoice && rootMoves[0].pv[0] == trapAnchor
++                             && rootMoves[0].score == trapAnchorScore && !rootMoves[0].is_inexact();
++        if (compatible)
++        {
++            const auto candidate = std::find(rootMoves.begin(), rootMoves.end(), trapMove);
++            // A partial iteration may refute the candidate before its ranking completes.
++            const bool contradicted = candidate->score != -VALUE_INFINITE
++                                   && candidate->score < trapChoice->score;
++            if (!contradicted)
++            {
++                *candidate = *trapChoice;
++                trapSelected = true;
++                rootDepth = trapSearchDepth;
++                std::rotate(rootMoves.begin(), candidate, candidate + 1);
++                uciPvSent = false;
++            }
++            sync_cout << "info string FrishFish trap " << trap->name
++                      << (contradicted ? " not selected" : " safe")
++                      << " move " << trap->move << " catalogue_reply "
++                      << (*trap->reply ? trap->reply : "none") << sync_endl;
++        }
++        else
++            sync_cout << "info string FrishFish trap " << trap->name << " not selected" << sync_endl;
++    }
++
+     mainThread->previousTimeReduction = timeReduction;
+ 
+     // If the skill level is enabled, swap the best PV line with the sub-optimal one
+@@ -1375,7 +1620,8 @@ moves_loop:  // When in check, search starts here
+             // beyond the first move depth.
+             // To prevent problems when the max value is less than the min value,
+             // std::clamp has been replaced by a more robust implementation.
+-            Depth d = std::max(1, std::min(newDepth - r / 1024, newDepth + 2)) + PvNode;
++            Depth d = rootNode && verifyRootMoves ? newDepth
++                      : std::max(1, std::min(newDepth - r / 1024, newDepth + 2)) + PvNode;
+ 
+             ss->reduction = newDepth - d;
+             value         = -search<NonPV>(pos, ss + 1, -(alpha + 1), -alpha, d, true);
+@@ -1408,8 +1654,9 @@ moves_loop:  // When in check, search starts here
+                 r += 1127;
+ 
+             // If expected reduction is high, we reduce search depth here
+-            value = -search<NonPV>(pos, ss + 1, -(alpha + 1), -alpha,
+-                                   newDepth - (r > 5234) - (r > 5487 && newDepth > 2), !cutNode);
++            const Depth probeDepth = rootNode && verifyRootMoves ? newDepth
++                                   : newDepth - (r > 5234) - (r > 5487 && newDepth > 2);
++            value = -search<NonPV>(pos, ss + 1, -(alpha + 1), -alpha, probeDepth, !cutNode);
+         }
+ 
+         // Step 20. For PV nodes only, do a full PV search on the first move
+diff --git a/src/search.h b/src/search.h
+index 472e6eb..2ebe48c 100644
+--- a/src/search.h
++++ b/src/search.h
+@@ -357,6 +357,9 @@ class Worker {
+ 
+    private:
+     bool iterative_deepening();
++    bool research_prelude();
++    bool verifyRootMoves = false;
++    bool trapSelected = false;
+ 
+     void do_move(Position& pos, const Move move, StateInfo& st, Stack* const ss);
+     void
+diff --git a/src/ucioption.cpp b/src/ucioption.cpp
+index cbbe007..a939e6f 100644
+--- a/src/ucioption.cpp
++++ b/src/ucioption.cpp
+@@ -163,7 +163,8 @@ Option& Option::operator=(const std::string& v) {
+         std::string        token;
+         std::istringstream ss(defaultValue);
+         while (ss >> token)
+-            comboMap.add(token, Option());
++            if (token != "var" && !comboMap.count(token))
++                comboMap.add(token, Option());
+         if (!comboMap.count(v) || v == "var")
+             return *this;
+     }

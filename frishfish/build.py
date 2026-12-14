@@ -66,6 +66,9 @@ def build(mode, arch, jobs, compiler, cxx):
         if sha256(network) != LOCK["network_sha256"]:
             raise RuntimeError(f"NNUE checksum mismatch: {network}")
         src = checkout / "src"
+        sources = sorted((ROOT / "cpp").iterdir()) if mode == "enhanced" else []
+        for source in sources:
+            shutil.copyfile(source, src / source.name)
         shutil.copyfile(network, src / network.name)
         command = ["make", f"-j{jobs}", "build", f"ARCH={arch}", f"COMP={compiler}"]
         if cxx:
@@ -79,6 +82,7 @@ def build(mode, arch, jobs, compiler, cxx):
             "mode": mode, "upstream": LOCK, "architecture": arch, "platform": platform.platform(),
             "make_command": command, "binary_sha256": sha256(binary),
             "patches": {p.name: sha256(p) for p in patches},
+            "sources": {p.name: sha256(p) for p in sources},
         }
         (output / (binary.name + ".json")).write_text(json.dumps(manifest, indent=2) + "\n",
                                                      encoding="utf-8")
