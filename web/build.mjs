@@ -39,14 +39,24 @@ const credits =
   '<p>Фигуры Colin M. L. Burnett · GPLv2+. Правила партии через chess.js · BSD 2-Clause.</p>' +
   '<p><a href="https://github.com/Frish07/Chess/releases/latest">Релиз и соответствующие исходники</a></p>' +
   `<details><summary>Тексты лицензий</summary><pre>${escape(chessLicense + '\n' + license)}</pre></details>`;
+const wasm = (await readFile(join(directory, 'frishfish-web.wasm'))).toString('base64');
+const loader = await readFile(join(directory, 'frishfish-web.js'), 'utf8');
+// The port normally fetches a second object URL. Workers created from file://
+// cannot reliably fetch another opaque-origin Blob, so pass the bytes directly.
+const streaming = 'if (!enginePartsCount) {';
+if (loader.split(streaming).length !== 2 || /<\/script|<!--/i.test(loader)) {
+  throw new Error('Unsupported Stockfish.js loader structure');
+}
+const worker = `const embeddedWasm = Uint8Array.from(atob("${wasm}"), ch => ch.charCodeAt(0));\n`
+  + loader.replace(streaming, 'engine.wasmBinary = embeddedWasm; if (!enginePartsCount && !engine.wasmBinary) {');
+
 const replacements = {
   APP_CSS: await read('style.css'),
   APP_JS: result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'),
-  ENGINE_JS: (await readFile(join(directory, 'frishfish-web.js'))).toString('base64'),
-  ENGINE_WASM: (await readFile(join(directory, 'frishfish-web.wasm'))).toString('base64'),
+  ENGINE_JS: worker,
   CREDITS: credits,
 };
-const html = (await read('index.html')).replace(/\/\* (APP_CSS|APP_JS|ENGINE_JS|ENGINE_WASM|CREDITS) \*\//g,
+const html = (await read('index.html')).replace(/\/\* (APP_CSS|APP_JS|ENGINE_JS|CREDITS) \*\//g,
   (_, name) => replacements[name]);
 await mkdir(join(here, 'dist'), { recursive: true });
 await writeFile(join(here, 'dist', 'FrishFish.html'), html);

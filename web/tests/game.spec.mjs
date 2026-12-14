@@ -72,19 +72,15 @@ test('applies difficulty, mode and side, and plays the first move as White', asy
 
 test('browser binary exposes FrishFish modes and its C++ proof search', async ({ page }) => {
   const proof = await page.evaluate(() => {
-    const blob = (id, type) => new Blob([
-      Uint8Array.from(atob(document.getElementById(id).textContent.trim()), c => c.charCodeAt(0)),
-    ], { type });
-    const wasm = URL.createObjectURL(blob('engine-wasm', 'application/wasm'));
-    const script = URL.createObjectURL(blob('engine-js', 'text/javascript'));
+    const source = document.getElementById('engine-js').textContent;
+    const script = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
     return new Promise((resolve, reject) => {
-      const probe = new Worker(`${script}#${encodeURIComponent(wasm)}`);
+      const probe = new Worker(script);
       const messages = [];
       const finish = (error) => {
         clearTimeout(timeout);
         probe.terminate();
         URL.revokeObjectURL(script);
-        URL.revokeObjectURL(wasm);
         error ? reject(new Error(error)) : resolve(messages);
       };
       const timeout = setTimeout(() => finish('UCI probe timeout'), 20000);

@@ -240,17 +240,11 @@ board.addEventListener('drop', event => {
   if (canMove() && to && /^[a-h][1-8]$/.test(from)) attempt(from, to);
 });
 
-function binaryBlob(id, type) {
-  const text = atob(byId(id).textContent.trim());
-  return new Blob([Uint8Array.from(text, char => char.charCodeAt(0))], { type });
-}
-
 let workerURL;
 function makeWorker() {
   if (!workerURL) {
-    const script = URL.createObjectURL(binaryBlob('engine-js', 'text/javascript'));
-    const wasm = URL.createObjectURL(binaryBlob('engine-wasm', 'application/wasm'));
-    workerURL = `${script}#${encodeURIComponent(wasm)}`;
+    const script = byId('engine-js').textContent;
+    workerURL = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
   }
   return new Worker(workerURL);
 }
