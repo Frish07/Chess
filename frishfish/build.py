@@ -57,7 +57,8 @@ def build(mode, arch, jobs, compiler, cxx):
         if mode == "enhanced" and not patches:
             raise RuntimeError("FrishFish patch series is missing")
         for patch in patches:
-            subprocess.run(["git", "apply", "--index", str(patch)], cwd=checkout, check=True)
+            diff = patch.read_bytes().replace(b"\r\n", b"\n")
+            subprocess.run(["git", "apply", "--index", "-"], cwd=checkout, input=diff, check=True)
         if not network.exists():
             downloaded = Path(temp) / LOCK["network"]
             download_network(downloaded)
